@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="text-align:center;">Welcome to the Cash List</h1>
+<a href="{% url 'cash_add' %}">Add Cash</a>
+<table>
+    <tr>
+        <th>SL</th>
+        <th>Source</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+    {% for data in cash_data %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{data.source}}</td>
+        <td>{{data.amount}}</td>
+        <td>{{data.datetime}}</td>
+        <td>
+            <a href="{% url 'cash_edit' data.id %}">Edit</a>
+            <a href="{% url 'delete_cash' data.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
